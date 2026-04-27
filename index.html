@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time B - Уақытты басқару</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="user-info">
+                <span class="avatar">👤</span>
+                <span class="username">Әділжан Сатпаев</span>
+            </div>
+            <div class="balance-card">
+                <span class="coins">550 ₸</span>
+            </div>
+        </header>
+
+        <section class="card goal-section">
+            <h3>Бүгінгі мақсат</h3>
+            <p>Кітап оқу: 10 бет</p>
+            <div class="progress-container">
+                <div class="progress-bar" style="width: 70%;"></div>
+            </div>
+            <span class="percent-label">70%</span>
+        </section>
+
+        <section class="task-list">
+            <h3>Күн тәртібі</h3>
+            
+            <div class="task-card">
+                <div class="task-info">
+                    <input type="checkbox" id="ielts-task">
+                    <span>IELTS Prep</span>
+                </div>
+                <label class="photo-upload-label">
+                    <input type="file" accept="image/*" capture="camera" class="photo-input" style="display: none;">
+                    <span class="photo-btn">📷 Фото</span>
+                </label>
+            </div>
+            <section class="task-list">
+                <h3>Күн тәртібі</h3>
+                
+                <div class="task-card done">
+                    <div class="task-info">
+                        <span class="check">✓</span>
+                        <span>IELTS Prep</span>
+                    </div>
+                    <span class="bonus">+75₸</span>
+                </div>
+            
+                <div class="task-card">
+                    <div class="task-info">
+                        <input type="checkbox" id="water-task">
+                        <span>2л су ішу</span>
+                    </div>
+                    <span class="bonus">+20₸</span>
+                </div>
+            
+                <div class="task-card">
+                    <div class="task-info">
+                        <input type="checkbox" id="gym-task">
+                        <span>Жаттығуға бару</span>
+                    </div>
+                    <button class="photo-btn">📷 Фото</button>
+                </div>
+            
+                <div class="task-card">
+                    <div class="task-info">
+                        <input type="checkbox" id="grade-task">
+                        <span>Сабақтардан 10 алу</span>
+                    </div>
+                    <button class="photo-btn">📷 Фото</button>
+                </div>
+            
+                <div class="task-card">
+                    <div class="task-info">
+                        <input type="checkbox" id="course-task">
+                        <span>Курстарды орындау</span>
+                    </div>
+                    <span class="bonus">+50₸</span>
+                </div>
+            
+                <div class="task-card highlights">
+                    <div class="task-info">
+                        <input type="checkbox" id="olympiad-task">
+                        <span style="font-weight: bold; color: #4ade80;">🏆 Олимпиадаға дайындық</span>
+                    </div>
+                    <span class="bonus">+100₸</span>
+                </div>
+            </section>
+            <div class="task-card">
+                <div class="task-info">
+                    <input type="checkbox" id="math-task">
+                    <span>Үй жұмысы (Math)</span>
+                </div>
+                <label class="photo-upload-label">
+                    <input type="file" accept="image/*" capture="camera" class="photo-input" style="display: none;">
+                    <span class="photo-btn">📷 Фото</span>
+                </label>
+            </div>
+
+            <div id="photo-preview-container" style="display: none;">
+                <img id="photo-preview" src="" alt="preview">
+            </div>
+        </section>
+
+        <nav class="bottom-nav">
+            <button class="nav-item active">🏠</button>
+            <button class="nav-item">📊</button>
+            <button class="nav-item">👤</button>
+        </nav>
+    </div>
+    <div id="home-page" class="page active">
+    </div>
+
+<div id="profile-page" class="page" style="display: none;">
+    <header class="page-header">
+        <h2>жеке кабинет</h2>
+    </header>
+    
+    <div class="user-card">
+        <div class="avatar-large">👤</div>
+        <h3>Әділжан Сатпаев</h3>
+        <div class="streak-badge">🔥 Стрик: 7 күн</div>
+    </div>
+
+    <div class="achievements-grid">
+        <div class="ach-item">🏆 Мастер IELTS</div>
+        <div class="ach-item">📚 Оқырман</div>
+        <div class="ach-item">⚡️ Тез бастау</div>
+    </div>
+
+    <div class="profile-menu">
+        <button class="menu-btn">💰 Бонусы: 550 ₸</button>
+        <button class="menu-btn">👨‍👩‍👧‍👦 Ата-анамен чат</button>
+        <button class="menu-btn">⚙️ Параметрлер</button>
+    </div>
+</div>
+
+<div id="stats-page" class="page" style="display: none;">
+    <header class="page-header">
+        <h2>Статистика</h2>
+    </header>
+
+    <div class="stats-card">
+        <h4>Оқу пайызы</h4>
+        <div class="circle-progress">85%</div>
+        <p>Сен 90% оқушыдан жақсы оқыйсың!</p>
+    </div>
+
+    <div class="stats-list">
+        <div class="stat-row">
+            <span>Қолданбада:</span>
+            <span>12 күн</span>
+        </div>
+        <div class="stat-row">
+            <span>Оқылған тапсрмалар:</span>
+            <span>48</span>
+        </div>
+    </div>
+</div>
+<div id="chat-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <header class="modal-header">
+            <h3>Ата-анамен чат</h3>
+            <button class="close-modal">✕</button>
+        </header>
+        <div class="chat-messages" id="chat-box">
+            <div class="msg bot">Анашым:Сәлем балам сабағыңнан қалмай осы сәтте биік көрсеткіштер көрсете бер</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="user-msg" placeholder="Напишите сообщение...">
+            <button id="send-btn">Жіберу</button>
+        </div>
+    </div>
+</div>
+
+<div id="settings-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <header class="modal-header">
+            <h3>Параметрлер</h3>
+            <button class="close-modal">✕</button>
+        </header>
+        <div class="settings-list">
+            <div class="setting-item">Хабарландырулар <input type="checkbox" checked></div>
+            <div class="setting-item">Қаранғы тақырып <input type="checkbox" checked></div>
+            <div class="setting-item">Язык: Қазақша / Русский</div>
+            <button class="logout-btn">Аккаунттан шығу</button>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
